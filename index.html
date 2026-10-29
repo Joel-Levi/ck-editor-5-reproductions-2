@@ -1,44 +1,36 @@
 <!doctype html>
 <html lang="en">
-
 <head>
 	<meta charset="utf-8">
-	<title>CKEditor 5 Sample</title>
-	<link rel="icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/32x32.png" sizes="32x32">
-	<link rel="icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/96x96.png" sizes="96x96">
-	<link rel="apple-touch-icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/120x120.png"
-		sizes="120x120">
-	<link rel="apple-touch-icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/152x152.png"
-		sizes="152x152">
-	<link rel="apple-touch-icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/167x167.png"
-		sizes="167x167">
-	<link rel="apple-touch-icon" type="image/png" href="https://ckeditor.com/assets/images/favicons/180x180.png"
-		sizes="180x180">
+	<title>Sticky toolbar covers the selection in a scrollable container</title>
+	<style>
+		body {
+			font-family: sans-serif;
+			margin: 2rem;
+		}
+
+		#scrollable-container {
+			height: 400px;
+			overflow-y: auto;
+			border: 2px dashed #888;
+			padding: 1rem;
+		}
+	</style>
 </head>
-
 <body>
-	<div class="main-container">
-		<div class="reproduction">
-			<h1>Copy the following content</h1>
-			<p>Select from here</p>
-			<a href="https://example.com">
-				Text before
-				<img src="good-boy.png">
-				Text between
-				<img src="good-boy-2.png">
-				Text after
-			</a>
-			<p>To here</p>
-			<h1>Copy and paste into the editor below</h1>
-			<h3>Everything but the first image gets thrown away</h3>
-		</div>
-		<div class="editor-container editor-container_classic-editor" id="editor-container">
-			<div class="editor-container__editor">
-				<div id="editor"></div>
-			</div>
-		</div>
-	</div>
-	<script type="module" src="./main.js"></script>
-</body>
+	<h1>Sticky toolbar covers the selection in a scrollable container</h1>
+	<ol>
+		<li>Click at the start of the first paragraph ("Line 1") in the editor.</li>
+		<li>Scroll the dashed container (not the page) down until "Line 1" is out of view above the toolbar.</li>
+		<li>Type a character.</li>
+	</ol>
+	<p><strong>Expected:</strong> the container scrolls so "Line 1" is visible below the sticky toolbar.</p>
+	<p><strong>Actual:</strong> the container scrolls "Line 1" to its top edge, behind the sticky toolbar.</p>
 
+	<div id="scrollable-container">
+		<div id="editor"></div>
+	</div>
+
+	<script type="module" src="/main.js"></script>
+</body>
 </html>

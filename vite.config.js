@@ -1,5 +1,3 @@
 export default {
-	server: {
-		open: 'index.html'
-	}
+	base: '/ck-editor-5-reproductions-2/',
 };
